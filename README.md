@@ -28,10 +28,12 @@ This repository provides matching ESP-IDF and Arduino examples 01–06, plus the
 | MCU | ESP32-S3 |
 | Memory | 16 MB Flash, 8 MB OPI PSRAM |
 | Display | 4.2-inch, 400 x 300, ST7305, SPI |
-| Touch | CST816, I2C |
+| Touch | CST836U, I2C |
 | RTC / climate sensor | PCF85063A / SHTC3 |
 | Audio | ES8311, ES7210, dual-microphone recording/playback |
 | Storage | microSD, SDMMC 1-bit |
+
+The factory firmware and the ESP-IDF and Arduino examples read touch data from the CST836U using the compatible `esp_lcd_touch_cst816s` driver.
 
 ## 📦 Quick Start
 

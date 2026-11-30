@@ -28,10 +28,12 @@
 | MCU | ESP32-S3 |
 | 存储 | 16 MB Flash、8 MB OPI PSRAM |
 | 显示 | 4.2 英寸，400×300，ST7305，SPI |
-| 触摸 | CST816，I2C |
+| 触摸 | CST836U，I2C |
 | RTC / 温湿度 | PCF85063A / SHTC3 |
 | 音频 | ES8311、ES7210、双麦克风录放 |
 | 存储卡 | microSD，SDMMC 1-bit |
+
+出厂固件、ESP-IDF 和 Arduino 示例通过兼容的 `esp_lcd_touch_cst816s` 驱动读取 CST836U 的触摸数据。
 
 ## 📦 快速开始
 
