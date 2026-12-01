@@ -2,13 +2,13 @@
 
 [English](README.md) | [简体中文](README_ZH.md)
 
-Connect USB power to try 11 apps, including drawing, photos, music, voice chat, and hardware tests. This guide starts with your first power-on and explains how to use each app.
+Connect USB power to try 11 apps, including photos, music, voice chat, and hardware tests. This guide starts with your first power-on and explains how to use each app.
 
 ## 1. Try This First
 
 1. Place the board somewhere well lit, then connect USB power. The screen **has no backlight** and needs ambient light to be readable.
-2. Wait for the app icons to appear. Tap **Drawing**, then draw a few lines with your finger in the blank area.
-3. Tap **Clear** at the upper right. The canvas should become blank. Tap **Back** at the upper left to return to the desktop.
+2. Wait for the app icons to appear. Open **Drawing** and drag one or two fingers across the screen to see the crosshairs and coordinates.
+3. Lift one finger and check that its crosshair disappears. Tap **Back** at the upper left to return to the desktop.
 4. Swipe left on the desktop to find **Button Test** on the second page. Press and release the board's Custom and BOOT buttons. Both items should show PASS.
 5. Tap the upper-right back arrow to return to the desktop. You can now connect to Wi-Fi or try another offline app.
 
@@ -18,7 +18,7 @@ Connect USB power to try 11 apps, including drawing, photos, music, voice chat, 
 
 | What you want to try | What to prepare |
 | --- | --- |
-| Drawing, 2048, screen/button tests, temperature and humidity | Just connect power |
+| 2048, hardware tests, temperature and humidity | Just connect power |
 | Automatic Beijing time and weather | An Internet-connected 2.4 GHz Wi-Fi network |
 | Voice chat | Internet-connected 2.4 GHz Wi-Fi, a compatible speaker, and Xiaozhi device binding on first use |
 | Photos | A FAT32 microSD card with JPG files |
@@ -113,13 +113,11 @@ Put actual **MP3** files directly in the music folder, with names such as `01_so
 
 ## 4. Use Each App
 
-### Drawing: draw on the screen
+### Drawing: Two-finger touch test
 
-1. Open **Drawing** and drag your finger across the blank area to draw black lines.
-2. Tap **Clear** at the upper right to erase the whole canvas.
+1. Open **Drawing** and drag a finger along the edges to check the crosshair and coordinates.
+2. Drag two fingers independently. When you lift either finger, its crosshair disappears while the other keeps tracking.
 3. Tap **Back** at the upper left to return to the desktop.
-
-Drawings are temporary and are not saved. Reopening the app gives you a blank canvas.
 
 ### AIChats: talk to Xiaozhi
 

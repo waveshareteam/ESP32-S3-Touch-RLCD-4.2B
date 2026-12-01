@@ -3,7 +3,7 @@
 [English](README.md) | [简体中文](README_ZH.md)
 
 Shared 400x48 black header for Weather, Music, 2048, Photos, Sensor, Settings,
-Button Test and Mic Test. Drawing/Touch Test, AIChats and Display Test keep
+Button Test and Mic Test. Drawing, AIChats and Display Test keep
 their own layouts.
 
 - Native 32x32 white icon at (12, 8).

@@ -33,8 +33,6 @@ This repository provides matching ESP-IDF and Arduino examples 01–06, plus the
 | Audio | ES8311, ES7210, dual-microphone recording/playback |
 | Storage | microSD, SDMMC 1-bit |
 
-The factory firmware and the ESP-IDF and Arduino examples read touch data from the CST836U using the compatible `esp_lcd_touch_cst816s` driver.
-
 ## 📦 Quick Start
 
 1. Download the complete factory firmware with `FactoryOnly` in its filename from [firmware](firmware/).
@@ -50,7 +48,7 @@ Factory application source is in [examples/factory](examples/factory/). To modif
 
 | Example | Feature |
 | --- | --- |
-| [01_lvgl](examples/esp-idf/01_lvgl/) | LVGL touch demo |
+| [01_lvgl](examples/esp-idf/01_lvgl/) | LVGL two-point touch test |
 | [02_pcf85063](examples/esp-idf/02_pcf85063/) | RTC clock |
 | [03_shtc3](examples/esp-idf/03_shtc3/) | Temperature and humidity |
 | [04_sd_card_test](examples/esp-idf/04_sd_card_test/) | microSD read/write test |
@@ -61,7 +59,7 @@ Factory application source is in [examples/factory](examples/factory/). To modif
 
 | Example | Feature |
 | --- | --- |
-| [01_lvgl](examples/arduino/examples/01_lvgl/) | LVGL touch demo |
+| [01_lvgl](examples/arduino/examples/01_lvgl/) | LVGL two-point touch test |
 | [02_pcf85063](examples/arduino/examples/02_pcf85063/) | RTC clock |
 | [03_shtc3](examples/arduino/examples/03_shtc3/) | Temperature and humidity |
 | [04_sd_card_test](examples/arduino/examples/04_sd_card_test/) | microSD read/write test |

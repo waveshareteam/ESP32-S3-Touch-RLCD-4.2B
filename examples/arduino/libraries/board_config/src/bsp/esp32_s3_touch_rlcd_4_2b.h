@@ -62,7 +62,7 @@
 // #define BSP_LCD_RST             (GPIO_NUM_NC)
 #define BSP_LCD_BACKLIGHT       (GPIO_NUM_NC)
 
-/* CST816 touch on BSP_I2C_SDA/SCL, polled without reset/interrupt GPIOs. */
+/* CST836U touch on BSP_I2C_SDA/SCL, polled without reset/interrupt GPIOs. */
 #define BSP_LCD_TOUCH_RST       (GPIO_NUM_NC)
 #define BSP_LCD_TOUCH_INT       (GPIO_NUM_NC)
 

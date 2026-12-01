@@ -1,10 +1,10 @@
-# LVGL touch demo
+# LVGL touch test
 
 [English](README.md) | [简体中文](README_ZH.md)
 
 ## What It Does
 
-Creates the same 400 x 300 monochrome LVGL 9 screen as the ESP-IDF/Arduino counterpart, with a high-contrast button and touch counter.
+Displays up to two CST836U contacts on a 400 x 300 monochrome LVGL 9 screen. Each contact has a crosshair and live coordinates.
 
 ## Hardware Required
 
@@ -24,7 +24,7 @@ Install Arduino-ESP32 **3.3.12** and set the sketchbook location to `examples/ar
 
 ## Expected Result
 
-Tap the button to increment the counter.
+Slide one finger along the edges, then drag two fingers independently. Lift one finger and check that its crosshair disappears while the other follows your touch.
 
 ## Troubleshooting
 

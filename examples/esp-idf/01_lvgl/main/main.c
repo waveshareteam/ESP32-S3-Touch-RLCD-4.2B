@@ -1,43 +1,118 @@
 /* SPDX-FileCopyrightText: 2026 Waveshare
  * SPDX-License-Identifier: Apache-2.0 */
 #include "example_support.h"
+#include "bsp/touch.h"
 
-static lv_obj_t *counter_label;
-static unsigned counter;
+#define MAX_CONTACTS 2
+#define TARGET_SIZE 41
+#define UPDATE_PERIOD_MS 20
 
-static void count_click(lv_event_t *event)
+typedef struct {
+    lv_obj_t *target;
+    lv_obj_t *coordinates;
+    uint16_t x;
+    uint16_t y;
+} touch_marker_t;
+
+static touch_marker_t markers[MAX_CONTACTS];
+static lv_obj_t *contact_count;
+static uint8_t displayed_count;
+
+static lv_obj_t *centered_label(lv_obj_t *screen, const char *text, int x, int y, int width,
+                                const lv_font_t *font)
 {
-    (void)event;
-    lv_label_set_text_fmt(counter_label, "Touch count: %u", ++counter);
+    lv_obj_t *label = example_label(screen, text, x, y, width, font);
+    lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
+    return label;
+}
+
+static lv_obj_t *target_part(lv_obj_t *parent, int32_t width, int32_t height)
+{
+    lv_obj_t *part = lv_obj_create(parent);
+    lv_obj_remove_style_all(part);
+    lv_obj_set_size(part, width, height);
+    lv_obj_remove_flag(part, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    return part;
+}
+
+static lv_obj_t *create_target(lv_obj_t *screen)
+{
+    lv_obj_t *target = target_part(screen, TARGET_SIZE, TARGET_SIZE);
+    lv_obj_add_flag(target, LV_OBJ_FLAG_HIDDEN);
+
+    lv_obj_t *ring = target_part(target, 27, 27);
+    lv_obj_center(ring);
+    lv_obj_set_style_radius(ring, LV_RADIUS_CIRCLE, 0);
+    lv_obj_set_style_border_color(ring, lv_color_black(), 0);
+    lv_obj_set_style_border_width(ring, 2, 0);
+
+    lv_obj_t *guides[] = {target_part(target, TARGET_SIZE, 3), target_part(target, 3, TARGET_SIZE)};
+    for (unsigned i = 0; i < sizeof(guides) / sizeof(guides[0]); ++i) {
+        lv_obj_center(guides[i]);
+        lv_obj_set_style_bg_color(guides[i], lv_color_black(), 0);
+        lv_obj_set_style_bg_opa(guides[i], LV_OPA_COVER, 0);
+    }
+    return target;
+}
+
+static void update_contacts(lv_timer_t *timer)
+{
+    (void)timer;
+    esp_lcd_touch_point_data_t points[MAX_CONTACTS];
+    const uint8_t count = bsp_touch_get_contacts(points, MAX_CONTACTS);
+    const esp_lcd_touch_point_data_t *by_id[MAX_CONTACTS] = {0};
+
+    for (uint8_t i = 0; i < count; ++i) {
+        if (points[i].track_id < MAX_CONTACTS) {
+            by_id[points[i].track_id] = &points[i];
+        }
+    }
+    if (count != displayed_count) {
+        displayed_count = count;
+        lv_label_set_text_fmt(contact_count, "%u/%u", (unsigned)count, (unsigned)MAX_CONTACTS);
+    }
+
+    for (uint8_t id = 0; id < MAX_CONTACTS; ++id) {
+        touch_marker_t *marker = &markers[id];
+        const esp_lcd_touch_point_data_t *point = by_id[id];
+        const bool hidden = lv_obj_has_flag(marker->target, LV_OBJ_FLAG_HIDDEN);
+        if (!point) {
+            if (!hidden) {
+                lv_obj_add_flag(marker->target, LV_OBJ_FLAG_HIDDEN);
+                lv_label_set_text_fmt(marker->coordinates, "ID %u   --", (unsigned)id);
+            }
+            continue;
+        }
+        if (!hidden && marker->x == point->x && marker->y == point->y) {
+            continue;
+        }
+
+        marker->x = point->x;
+        marker->y = point->y;
+        lv_obj_set_pos(marker->target, (int32_t)marker->x - TARGET_SIZE / 2,
+                       (int32_t)marker->y - TARGET_SIZE / 2);
+        lv_obj_remove_flag(marker->target, LV_OBJ_FLAG_HIDDEN);
+        lv_label_set_text_fmt(marker->coordinates, "ID %u   %u, %u", (unsigned)id,
+                              (unsigned)marker->x, (unsigned)marker->y);
+    }
 }
 
 void app_main(void)
 {
-    lv_obj_t *screen = example_screen_begin("LVGL 9 / RLCD");
-    lv_obj_t *subtitle = example_label(screen, "400 x 300  |  MONOCHROME", 20, 53, 360, &lv_font_montserrat_14);
-    lv_obj_set_style_text_align(subtitle, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_t *card = example_box(screen, 20, 101, 360, 156);
-    counter_label = example_label(card, "Touch count: 0", 0, 24, 360, &lv_font_montserrat_24);
-    lv_obj_set_style_text_align(counter_label, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_t *button = lv_button_create(card);
-    lv_obj_remove_style_all(button);
-    lv_obj_set_size(button, 240, 58);
-    lv_obj_align(button, LV_ALIGN_BOTTOM_MID, 0, -16);
-    lv_obj_remove_flag(button, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_set_style_bg_color(button, lv_color_black(), 0);
-    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
-    lv_obj_set_style_text_color(button, lv_color_white(), 0);
-    lv_obj_set_style_radius(button, 10, 0);
-    lv_obj_set_style_outline_color(button, lv_color_black(), LV_STATE_PRESSED);
-    lv_obj_set_style_outline_width(button, 2, LV_STATE_PRESSED);
-    lv_obj_set_style_outline_pad(button, 3, LV_STATE_PRESSED);
-    lv_obj_t *caption = lv_label_create(button);
-    lv_obj_set_style_text_font(caption, &lv_font_montserrat_24, 0);
-    lv_obj_set_style_text_color(caption, lv_color_white(), 0);
-    lv_obj_set_style_text_opa(caption, LV_OPA_COVER, 0);
-    lv_obj_set_style_text_letter_space(caption, 1, 0);
-    lv_label_set_text(caption, "Tap to count");
-    lv_obj_center(caption);
-    lv_obj_add_event_cb(button, count_click, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *screen = example_screen_begin(NULL);
+    centered_label(screen, "ESP32-S3-Touch-RLCD-4.2B", 20, 8, 360, &lv_font_montserrat_20);
+    centered_label(screen, "Touch Test", 20, 35, 360, &lv_font_montserrat_16);
+    contact_count = centered_label(screen, "0/2", 170, 58, 60, &lv_font_montserrat_16);
+
+    for (uint8_t id = 0; id < MAX_CONTACTS; ++id) {
+        markers[id].coordinates = centered_label(screen, "", 20 + id * 180, 85, 180,
+                                                  &lv_font_montserrat_14);
+        lv_label_set_text_fmt(markers[id].coordinates, "ID %u   --", (unsigned)id);
+    }
+    for (uint8_t id = 0; id < MAX_CONTACTS; ++id) {
+        markers[id].target = create_target(screen);
+    }
+
+    ESP_ERROR_CHECK(lv_timer_create(update_contacts, UPDATE_PERIOD_MS, NULL) ? ESP_OK : ESP_ERR_NO_MEM);
     bsp_display_unlock();
 }
