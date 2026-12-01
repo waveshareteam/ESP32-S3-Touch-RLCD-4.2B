@@ -9,9 +9,8 @@ idf_component_register(
         esp_driver_sdmmc
         esp_lcd
         esp_lcd_touch
-        esp_lcd_touch_cst816s
         esp_rlcd_st7305
         esp_lvgl_port
         lvgl
-    PRIV_REQUIRES esp_timer esp_adc spiffs fatfs esp_psram waveshare__pcf85063a nvs_flash
+    PRIV_REQUIRES esp_timer esp_adc spiffs fatfs esp_psram waveshare__pcf85063a nvs_flash esp_lcd_touch_cst836u
 )

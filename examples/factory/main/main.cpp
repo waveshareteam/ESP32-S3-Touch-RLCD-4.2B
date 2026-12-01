@@ -34,7 +34,7 @@ using namespace esp_brookesia::apps;
 
 static const char *TAG = "main";
 
-// false: show the app desktop; true: open the drawing board directly at startup.
+// Open Drawing directly at startup when enabled.
 constexpr bool EXAMPLE_AUTO_START_DRAWING = false;
 
 extern "C" void app_main(void)
@@ -239,7 +239,7 @@ extern "C" void app_main(void)
     // auto app_MyApp = MyApp::requestInstance();
     // const int my_app_id = phone->installApp(app_MyApp);
 
-    // 7. Keep the direct app launch option; by default, tap Drawing on the desktop to open it.
+    // 7. Optionally launch Drawing at startup.
     if constexpr (EXAMPLE_AUTO_START_DRAWING) {
         const systems::base::Context::AppEventData event = {
             .id = drawing_app_id,

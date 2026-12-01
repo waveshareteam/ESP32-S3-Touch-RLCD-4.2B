@@ -10,7 +10,7 @@
 #include "driver/gpio.h"
 #include "driver/i2s_tdm.h"
 
-#include "esp_lcd_touch_cst816s.h"
+#include "esp_lcd_touch_cst836u.h"
 #include "esp_rlcd_st7305.h"
 #include "esp_codec_dev_defaults.h"
 #include "pcf85063a.h"
@@ -1247,6 +1247,15 @@ static void bsp_touch_process_coordinates(esp_lcd_touch_handle_t tp,
     }
 }
 
+uint8_t bsp_touch_get_contacts(esp_lcd_touch_point_data_t *contacts, uint8_t capacity)
+{
+    if (!tp || !contacts || capacity == 0) {
+        return 0;
+    }
+    uint8_t count = 0;
+    return esp_lcd_touch_get_data(tp, contacts, &count, capacity) == ESP_OK ? count : 0;
+}
+
 esp_err_t bsp_touch_new(const bsp_touch_config_t *config, esp_lcd_touch_handle_t *ret_touch)
 {
     (void)config;
@@ -1269,10 +1278,17 @@ esp_err_t bsp_touch_new(const bsp_touch_config_t *config, esp_lcd_touch_handle_t
         .process_coordinates = bsp_touch_process_coordinates,
     };
     esp_lcd_panel_io_handle_t tp_io_handle = NULL;
-    esp_lcd_panel_io_i2c_config_t tp_io_config = ESP_LCD_TOUCH_IO_I2C_CST816S_CONFIG();
+    esp_lcd_panel_io_i2c_config_t tp_io_config = ESP_LCD_TOUCH_IO_I2C_CST836U_CONFIG();
     tp_io_config.scl_speed_hz = CONFIG_BSP_I2C_CLK_SPEED_HZ;
-    ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_i2c(i2c_handle, &tp_io_config, &tp_io_handle), TAG, "");
-    return esp_lcd_touch_new_i2c_cst816s(tp_io_handle, &tp_cfg, ret_touch);
+    ESP_RETURN_ON_ERROR(i2c_master_probe(i2c_handle, tp_io_config.dev_addr, 15), TAG,
+                        "CST836U did not respond at I2C address 0x15");
+    ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_i2c(i2c_handle, &tp_io_config, &tp_io_handle),
+                        TAG, "Create CST836U panel IO failed");
+    esp_err_t ret = esp_lcd_touch_new_i2c_cst836u(tp_io_handle, &tp_cfg, ret_touch);
+    if (ret != ESP_OK) {
+        esp_lcd_panel_io_del(tp_io_handle);
+    }
+    return ret;
 }
 
 static lv_display_t *bsp_display_lcd_init(void)

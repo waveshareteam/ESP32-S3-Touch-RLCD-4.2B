@@ -33,8 +33,6 @@
 | 音频 | ES8311、ES7210、双麦克风录放 |
 | 存储卡 | microSD，SDMMC 1-bit |
 
-出厂固件、ESP-IDF 和 Arduino 示例通过兼容的 `esp_lcd_touch_cst816s` 驱动读取 CST836U 的触摸数据。
-
 ## 📦 快速开始
 
 1. 在 [firmware](firmware/) 目录下载文件名带 `FactoryOnly` 的完整出厂固件。
@@ -50,7 +48,7 @@
 
 | 示例 | 功能 |
 | --- | --- |
-| [01_lvgl](examples/esp-idf/01_lvgl/README_ZH.md) | LVGL 触摸示例 |
+| [01_lvgl](examples/esp-idf/01_lvgl/README_ZH.md) | LVGL 两点触摸测试 |
 | [02_pcf85063](examples/esp-idf/02_pcf85063/README_ZH.md) | RTC 时钟 |
 | [03_shtc3](examples/esp-idf/03_shtc3/README_ZH.md) | 温湿度显示 |
 | [04_sd_card_test](examples/esp-idf/04_sd_card_test/README_ZH.md) | microSD 读写测试 |
@@ -61,7 +59,7 @@
 
 | 示例 | 功能 |
 | --- | --- |
-| [01_lvgl](examples/arduino/examples/01_lvgl/README_ZH.md) | LVGL 触摸示例 |
+| [01_lvgl](examples/arduino/examples/01_lvgl/README_ZH.md) | LVGL 两点触摸测试 |
 | [02_pcf85063](examples/arduino/examples/02_pcf85063/README_ZH.md) | RTC 时钟 |
 | [03_shtc3](examples/arduino/examples/03_shtc3/README_ZH.md) | 温湿度显示 |
 | [04_sd_card_test](examples/arduino/examples/04_sd_card_test/README_ZH.md) | microSD 读写测试 |
